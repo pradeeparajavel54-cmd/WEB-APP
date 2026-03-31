@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dark Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(120deg, #000000, #434343);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 320px;
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    text-align: center;
+    color: white;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.input-box {
+    position: relative;
+    margin: 20px 0;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid white;
+    color: white;
+    outline: none;
+}
+
+label {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    color: #ccc;
+    transition: 0.3s;
+}
+
+input:focus + label,
+input:valid + label {
+    top: -10px;
+    font-size: 12px;
+    color: #00ffcc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #00ffcc;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: black;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #00ccaa;
+}
+
+#msg {
+    margin-top: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Secure Login</h2>
+
+    <div class="input-box">
+        <input type="text" id="username" required>
+        <label>Username</label>
+    </div>
+
+    <div class="input-box">
+        <input type="password" id="password" required>
+        <label>Password</label>
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+function login() {
+    let u = document.getElementById("username").value;
+    let p = document.getElementById("password").value;
+
+    if(u === "admin" && p === "1234") {
+        document.getElementById("msg").innerText = "Access Granted ✅";
+        document.getElementById("msg").style.color = "#00ffcc";
+    } else {
+        document.getElementById("msg").innerText = "Access Denied ❌";
+        document.getElementById("msg").style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
